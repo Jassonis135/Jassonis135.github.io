@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jia Song | National University of Singapore</title>
+  <meta name="description" content="Jia Song (宋嘉) — Ph.D. student at the National University of Singapore. Research on wearable flexible electronics, iontronic sensing, and flexible bioelectronics.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a56a0'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'>JS</text></svg>">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fa;
+      --text: #1d2129;
+      --text-soft: #57606a;
+      --accent: #1a56a0;
+      --accent-soft: #e8f0fb;
+      --border: #e4e8ec;
+      --highlight: #b7791f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171c;
+        --bg-soft: #1c2129;
+        --text: #e6e9ee;
+        --text-soft: #9aa4b2;
+        --accent: #6ea8e8;
+        --accent-soft: #1d2c40;
+        --border: #2a313b;
+        --highlight: #d9a94e;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 8px; height: 56px;
+    }
+    .nav-name { font-weight: 700; font-size: 17px; color: var(--text); margin-right: auto; }
+    .nav-name:hover { text-decoration: none; color: var(--accent); }
+    nav .links { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav .links a {
+      color: var(--text-soft); font-size: 14.5px; padding: 6px 10px; border-radius: 6px;
+    }
+    nav .links a:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
+    section { padding-top: 48px; }
+    h2 {
+      font-size: 22px; font-weight: 700; margin-bottom: 18px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--border);
+    }
+    h2 .hash { color: var(--accent); margin-right: 6px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex; gap: 36px; align-items: center; padding-top: 44px; flex-wrap: wrap;
+    }
+    .hero-text { flex: 1 1 380px; }
+    .hero-text h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+    .hero-text h1 .cn { font-weight: 500; color: var(--text-soft); font-size: 24px; margin-left: 10px; }
+    .hero-text .role { color: var(--text-soft); font-size: 16.5px; margin-top: 6px; }
+    .hero-text .role b { color: var(--text); font-weight: 600; }
+    .hero-text p.intro { margin-top: 14px; font-size: 15.5px; }
+    .contact-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-row a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; padding: 7px 14px; border: 1px solid var(--border);
+      border-radius: 999px; color: var(--text);
+      transition: all .15s;
+    }
+    .contact-row a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+    .avatar-wrap { flex: 0 0 auto; }
+    .avatar-wrap img, .avatar-fallback {
+      width: 190px; height: 190px; border-radius: 50%;
+      object-fit: cover; border: 4px solid var(--bg-soft);
+      box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+    .avatar-fallback {
+      display: none; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1a56a0, #3b82c4);
+      color: #fff; font-size: 60px; font-weight: 700; font-family: Georgia, serif;
+    }
+
+    /* ---------- News ---------- */
+    .news-list { list-style: none; }
+    .news-list li { display: flex; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+    .news-list li:last-child { border-bottom: none; }
+    .news-date { flex: 0 0 84px; color: var(--highlight); font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Research ---------- */
+    .interest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .interest-card {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .interest-card h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--accent); }
+    .interest-card p { font-size: 14px; color: var(--text-soft); }
+
+    /* ---------- Publications ---------- */
+    .pub-year { font-size: 18px; font-weight: 700; color: var(--text-soft); margin: 22px 0 10px; }
+    .pub {
+      border-left: 3px solid var(--border); padding: 10px 0 10px 16px; margin-bottom: 14px;
+      transition: border-color .15s;
+    }
+    .pub:hover { border-left-color: var(--accent); }
+    .pub .title { font-weight: 650; font-size: 15.8px; }
+    .pub .authors { font-size: 14.3px; color: var(--text-soft); margin-top: 3px; }
+    .pub .authors b { color: var(--text); font-weight: 650; }
+    .pub .venue { font-size: 14.3px; margin-top: 3px; }
+    .pub .venue i { font-weight: 600; font-style: italic; }
+    .pub .tags { margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pub .tags a, .pub .tags span {
+      font-size: 12.5px; padding: 2px 10px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text-soft);
+    }
+    .pub .tags a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pub .tags .badge { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+
+    /* ---------- Timeline (Education / Experience) ---------- */
+    .timeline { list-style: none; }
+    .timeline li { display: flex; gap: 16px; padding: 9px 0; }
+    .timeline .time { flex: 0 0 150px; color: var(--text-soft); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .timeline .what b { font-weight: 650; }
+    .timeline .what .sub { color: var(--text-soft); font-size: 14.3px; }
+
+    footer {
+      border-top: 1px solid var(--border); margin-top: 30px;
+      padding: 22px 24px; text-align: center; color: var(--text-soft); font-size: 13.5px;
+    }
+    @media (max-width: 640px) {
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .contact-row { justify-content: center; }
+      .timeline li { flex-direction: column; gap: 0; }
+      .timeline .time { flex: none; }
+      .news-list li { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#">Jia Song</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <!-- 有荣誉内容后取消注释：<a href="#honors">Honors</a> -->
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= Hero / About ================= -->
+  <section id="about" class="hero">
+    <div class="hero-text">
+      <h1>Jia Song<span class="cn">宋嘉</span></h1>
+      <div class="role">Ph.D. Student · Department of Chemistry<br><b>National University of Singapore</b></div>
+      <p class="intro">
+        I am a Ph.D. student at the National University of Singapore. Before joining NUS, I received my
+        M.S. in Materials Science and Engineering from the Southern University of Science and Technology
+        (SUSTech) and my B.Eng. from Southwest Jiaotong University. My research focuses on
+        <b>wearable flexible electronics</b> — in particular iontronic sensing, soft tactile interfaces,
+        and flexible bioelectronics for human-centered healthcare applications.
+      </p>
+      <div class="contact-row">
+        <a href="mailto:e1583571@u.nus.edu">✉️ Email</a>
+        <a href="https://scholar.google.com/citations?user=nuDx8mIAAAAJ" target="_blank" rel="noopener">🎓 Google Scholar</a>
+        <a href="https://orcid.org/0000-0001-8816-9115" target="_blank" rel="noopener">🆔 ORCID</a>
+        <a href="https://github.com/Jassonis135" target="_blank" rel="noopener">💻 GitHub</a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <img src="assets/photo.jpg" alt="Photo of Jia Song"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="avatar-fallback">JS</div>
+    </div>
+  </section>
+
+  <!-- ================= News ================= -->
+  <section id="news">
+    <h2><span class="hash">#</span>News</h2>
+    <ul class="news-list">
+      <li><span class="news-date">2025.10</span><span>Our work on iontronic tip-sensing guidewires is published in <i>Nature Biomedical Engineering</i>.</span></li>
+      <li><span class="news-date">2025.08</span><span>I started my Ph.D. journey at the National University of Singapore. 🎉</span></li>
+      <li><span class="news-date">2025.03</span><span>Our paper on wireless drift-free iontronic sensors for orthodontic sensing is published in <i>Science Advances</i>.</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= Research ================= -->
+  <section id="research">
+    <h2><span class="hash">#</span>Research Interests</h2>
+    <div class="interest-grid">
+      <div class="interest-card">
+        <h3>Iontronic Sensing</h3>
+        <p>Polyelectrolyte-based iontronic sensors with wireless readout and long-term drift-free stability for physiological monitoring.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Wearable Flexible Electronics</h3>
+        <p>Skin-conformal, permeable electronic devices for high-fidelity signal acquisition in real-life conditions.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Soft Tactile Interfaces</h3>
+        <p>High-resolution tactile sensing structures and mechanisms that bring human-level touch to robotics and human–machine interfaces.</p>
+      </div>
+      <div class="interest-card">
+        <h3>Flexible Bioelectronics</h3>
+        <p>Bio-integrated sensing platforms — from orthodontic force mapping to interventional tip-sensing guidewires.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Publications ================= -->
+  <section id="publications">
+    <h2><span class="hash">#</span>Publications</h2>
+
+    <div class="pub-year">2025 – 2026</div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1126/sciadv.adu6086" target="_blank" rel="noopener">Polyelectrolyte-based wireless and drift-free iontronic sensors for orthodontic sensing</a></div>
+      <div class="authors"><b>Jia Song</b>, Rusong Yang, Junli Shi, Xingxing Chen, Sai Xie, Zelong Liao, Ruijie Zou, Yupeng Feng, Terry Tao Ye, Chuan Fei Guo</div>
+      <div class="venue"><i>Science Advances</i>, 11 (11), eadu6086 (2025)</div>
+      <div class="tags"><span class="badge">First author</span><a href="https://doi.org/10.1126/sciadv.adu6086" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1038/s41551-025-01548-9" target="_blank" rel="noopener">Iontronic tip-sensing guidewires</a></div>
+      <div class="authors">Fangyi Guan, Ningning Bai, <b>Jia Song</b>, Nian Zhang, Jiyu Li, Yizhou Jiang, Zhiliang Han, Hanxin Wang, Junli Shi, Xi Xia, Xudong Chen, Chuan Fei Guo, Liu Wang</div>
+      <div class="venue"><i>Nature Biomedical Engineering</i> (2025)</div>
+      <div class="tags"><a href="https://doi.org/10.1038/s41551-025-01548-9" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1002/adma.202508041" target="_blank" rel="noopener">Permeable, wet-adhesive, and EMI-resistant liquid metal electronic skin for high-fidelity electrophysiological monitoring in sweaty and electromagnetic environments</a></div>
+      <div class="authors">Yidong Peng, <b>Jia Song</b>, Yuxi Zhang, Haoran Liu, Jiancheng Dong, Haitao Huang, Ming Weng, Yunpeng Huang</div>
+      <div class="venue"><i>Advanced Materials</i>, 37 (42), 2508041 (2025)</div>
+      <div class="tags"><a href="https://doi.org/10.1002/adma.202508041" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1002/adma.202518326" target="_blank" rel="noopener">Topological structure-induced piezoelectricity from the β-phase poly(vinylidene fluoride)</a></div>
+      <div class="authors">Tao Yang, Weili Deng, Xin Chen, Qungui Wang, Guo Tian, Yue Sun, Shenglong Wang, Da Xiong, <b>Jia Song</b>, Longchao Huang, Bo Wu, Binbin Zhang, Boling Lan, Long Jin, Weiqing Yang, Qing Wang</div>
+      <div class="venue"><i>Advanced Materials</i>, 38 (7), 2518326 (2026)</div>
+      <div class="tags"><a href="https://doi.org/10.1002/adma.202518326" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub-year">2024</div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1021/acs.nanolett.4c00702" target="_blank" rel="noopener">Mechanical tester driven by surface tension</a></div>
+      <div class="authors">Yan Wang, Biqi Shao, <b>Jia Song</b>, Wei Hong, Chuan Fei Guo</div>
+      <div class="venue"><i>Nano Letters</i>, 24 (13), 4012–4019 (2024)</div>
+      <div class="tags"><a href="https://doi.org/10.1021/acs.nanolett.4c00702" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+
+    <div class="pub-year">2021</div>
+
+    <div class="pub">
+      <div class="title"><a href="https://doi.org/10.1021/acsnano.1c01606" target="_blank" rel="noopener">Hierarchically microstructure-bioinspired flexible piezoresistive bioelectronics</a></div>
+      <div class="authors">Tao Yang, Weili Deng, Xiang Chu, Xiao Wang, Yeting Hu, Xi Fan, <b>Jia Song</b>, Yuyu Gao, Binbin Zhang, Guo Tian, Da Xiong, Shen Zhong, Lihua Tang, Yonghe Hu, Weiqing Yang</div>
+      <div class="venue"><i>ACS Nano</i>, 15 (7), 11555–11563 (2021)</div>
+      <div class="tags"><a href="https://doi.org/10.1021/acsnano.1c01606" target="_blank" rel="noopener">DOI</a></div>
+    </div>
+  </section>
+
+  <!-- ================= Education & Experience ================= -->
+  <section id="education">
+    <h2><span class="hash">#</span>Education &amp; Experience</h2>
+    <ul class="timeline">
+      <li>
+        <span class="time">2025.08 – present</span>
+        <span class="what"><b>Ph.D. Student</b>, Department of Chemistry<br><span class="sub">National University of Singapore</span></span>
+      </li>
+      <li>
+        <span class="time">2025.03 – 2025.07</span>
+        <span class="what"><b>R&amp;D Intern</b><br><span class="sub">Sycsense Technology</span></span>
+      </li>
+      <li>
+        <span class="time">2024.07 – 2025.07</span>
+        <span class="what"><b>Research Assistant</b>, Materials Science and Engineering<br><span class="sub">Southern University of Science and Technology</span></span>
+      </li>
+      <li>
+        <span class="time">2021.08 – 2024.06</span>
+        <span class="what"><b>M.S.</b>, Materials Science and Engineering<br><span class="sub">Southern University of Science and Technology</span></span>
+      </li>
+      <li>
+        <span class="time">2017.09 – 2021.06</span>
+        <span class="what"><b>B.Eng.</b>, Materials Science and Engineering<br><span class="sub">Southwest Jiaotong University</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= Honors（待补充，填好后取消注释并恢复导航链接） =================
+  <section id="honors">
+    <h2><span class="hash">#</span>Honors &amp; Awards</h2>
+    <ul class="timeline">
+      <li><span class="time">20XX</span><span class="what"><b>奖项名称</b><br><span class="sub">颁发机构</span></span></li>
+    </ul>
+  </section>
+  -->
+
+</main>
+
+<footer>
+  © 2026 Jia Song · Built with plain HTML, hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>
+</footer>
+
+</body>
+</html>
