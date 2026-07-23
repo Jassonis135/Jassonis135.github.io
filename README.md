@@ -1,4 +1,4 @@
-# 宋嘉个人学术主页
+# 宋佳个人学术主页
 
 纯静态单文件网站（只有 `index.html`，无构建工具），部署在 GitHub Pages：
 **https://jassonis135.github.io**
